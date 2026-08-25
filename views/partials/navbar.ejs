@@ -1,0 +1,14 @@
+<header class="site-header">
+  <nav class="rounded-navbar">
+    <a class="logo" href="/">#1</a>
+    <ul>
+      <li><a href="/" class="<%= currentPage === 'home' ? 'is-active' : '' %>">Home</a></li>
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/about" class="<%= currentPage === 'about' ? 'is-active' : '' %>">About</a></li>
+      <li><a href="/contact" class="<%= currentPage === 'contact' ? 'is-active' : '' %>">Contact</a></li>
+      <li>
+        <a class="email" href="mailto:<%= email %>"><%= email %></a>
+      </li>
+    </ul>
+  </nav>
+</header>

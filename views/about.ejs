@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/head') %>
+</head>
+<body>
+    <%- include('partials/navbar') %>
+
+    <main>
+        <section class="hero">
+            <span>About</span>
+            <h1>We build simple, reusable web pages.</h1>
+            <p>Peak Sol is a class workspace for learning Express, EJS partials, and server-rendered layouts. Hello, <%= username %>.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="/contact">Get in touch</a>
+                <a class="btn" href="/">Back home</a>
+            </div>
+        </section>
+
+        <section>
+            <h2>What we do</h2>
+            <p>Practice real layouts instead of one-off HTML files. Every page shares the same navbar, footer, and styles.</p>
+            <div class="cards">
+                <article class="card">
+                    <h3>Templates</h3>
+                    <p>EJS views keep markup in files and fill them with data from Express.</p>
+                </article>
+                <article class="card">
+                    <h3>Partials</h3>
+                    <p>Navbar, footer, and head styles live in <code>views/partials</code>.</p>
+                </article>
+                <article class="card">
+                    <h3>Role</h3>
+                    <p>You are signed in as <%= isAdmin ? 'an admin' : 'a member' %>.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>

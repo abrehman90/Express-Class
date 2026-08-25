@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/head') %>
+</head>
+<body>
+    <%- include('partials/navbar') %>
+
+    <main>
+        <section class="hero">
+            <span><%= isAdmin ? 'Admin' : 'Member' %></span>
+            <h1>Hello, <%= username %>. Welcome home.</h1>
+            <p>A full landing page built with Express and EJS. The navbar and footer live in partials so every page can reuse the same layout.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#work">See work</a>
+                <a class="btn" href="/contact">Contact</a>
+            </div>
+        </section>
+
+        <section id="work">
+            <h2>Work</h2>
+            <p>Selected pieces from the class workspace.</p>
+            <div class="cards">
+                <article class="card">
+                    <h3>Express routes</h3>
+                    <p>Server-rendered pages with a clean home route and shared layout.</p>
+                </article>
+                <article class="card">
+                    <h3>EJS templates</h3>
+                    <p>Dynamic data for username, role, and a list of items from the server.</p>
+                </article>
+                <article class="card">
+                    <h3>Reusable UI</h3>
+                    <p>Navbar and footer are isolated partials, ready for more pages later.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="playground">
+            <h2>Playground</h2>
+            <p>Live values coming from the Express render call.</p>
+            <%- content %>
+            <ul class="item-list">
+                <% items.forEach(item => { %>
+                    <li><%= item %></li>
+                <% }) %>
+            </ul>
+        </section>
+
+        <section id="resources">
+            <h2>Resources</h2>
+            <div class="cards">
+                <article class="card">
+                    <h3>Express</h3>
+                    <p>Use <code>res.render()</code> to pass data into EJS views.</p>
+                </article>
+                <article class="card">
+                    <h3>Partials</h3>
+                    <p>Include files with <code>&lt;%- include('partials/navbar') %&gt;</code>.</p>
+                </article>
+                <article class="card">
+                    <h3>Pages</h3>
+                    <p>Visit the <a href="/about">About</a> and <a href="/contact">Contact</a> pages.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>
